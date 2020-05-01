@@ -60,3 +60,34 @@ add_action( 'wcdn_head', 'example_price_free_delivery_note', 20 );
 ```
 
 ***
+
+### **This will style the receipt when POS is used.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ */
+function example_address_free_receipt() {
+    ?>
+    <style>
+            .content {
+                padding: 4% 6%;
+            }
+            .company-address,
+            .order-addresses {
+                display: none;
+            }
+            .order-info li span {
+                display: inline-block;
+                float: right;
+            }
+            .order-thanks {
+                margin-left: inherit;
+            }
+            </style>
+    <?php
+}
+add_action( 'wcdn_head', 'example_address_free_receipt', 20 );
+```
+
+***
