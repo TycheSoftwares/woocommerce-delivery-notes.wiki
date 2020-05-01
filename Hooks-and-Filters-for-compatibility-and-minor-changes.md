@@ -91,3 +91,67 @@ add_action( 'wcdn_head', 'example_address_free_receipt', 20 );
 ```
 
 ***
+
+### **This will remove a field from the order info section.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example that removes the 'Payment Method' field.
+ */
+function example_removed_payment_method( $fields ) {
+    unset( $fields['payment_method'] );
+    return $fields;
+}
+add_filter( 'wcdn_order_info_fields', 'example_removed_payment_method' );
+```
+
+***
+
+### **This will add some more fields to the order info section.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example that adds a 'VAT' and 'Customer Number' field to the end of the list. 
+ */
+function example_custom_order_fields( $fields, $order ) {
+    $new_fields = array();
+        
+    if( get_post_meta( $order->id, 'your_meta_field_name', true ) ) {
+        $new_fields['your_meta_field_name'] = array( 
+            'label' => 'VAT',
+            'value' => get_post_meta( $order->id, 'your_meta_field_name', true )
+        );
+    }
+    
+    if( get_post_meta( $order->id, 'your_meta_field_name', true ) ) {
+        $new_fields['your_meta_field_name'] = array( 
+            'label' => 'Customer Number',
+            'value' => get_post_meta( $order->id, 'your_meta_field_name', true )
+        );
+    }
+    
+    return array_merge( $fields, $new_fields );
+}
+add_filter( 'wcdn_order_info_fields', 'example_custom_order_fields', 10, 2 );
+```
+
+***
+
+### **This will add the product image in to the invoice and delivery note.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example that adds a 40px large product image.
+ */
+function example_product_image( $product ) {	
+    if( isset( $product->id ) && has_post_thumbnail( $product->id ) ) {
+        echo get_the_post_thumbnail( $product->id, array( 40, 40 ) );
+    }
+}
+add_action( 'wcdn_order_item_before', 'example_product_image' );
+```
+
+***
