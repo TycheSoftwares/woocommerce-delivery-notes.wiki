@@ -155,3 +155,18 @@ add_action( 'wcdn_order_item_before', 'example_product_image' );
 ```
 
 ***
+### **This will add the variation image in to the invoice and delivery note.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example that adds a 90*70 px large product image.
+ */
+function example_product_image( $product ) {
+	if ( isset( $product->id ) ) {
+	    $variation_image_id = $product->get_image_id();
+	    echo wp_get_attachment_image( $variation_image_id, array( '90', '70' ) );
+	}
+}
+add_action( 'wcdn_order_item_before', 'example_product_image' );
+```
