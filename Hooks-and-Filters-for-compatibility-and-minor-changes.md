@@ -170,3 +170,20 @@ function example_product_image( $product ) {
 }
 add_action( 'wcdn_order_item_before', 'example_product_image' );
 ```
+
+***
+### **This will hide the child products in Composite Products.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to hide the child products in Composite Products.
+ */
+function print_invoice_order_item_visible( $order, $item ) {
+    if ( ! empty( $item[ 'composite_parent' ] ) ) {
+	return false;
+    }
+	return $order;
+}
+add_filter( 'wcdn_order_item_product', 'print_invoice_order_item_visible', 10, 2 );
+```
