@@ -187,3 +187,13 @@ function print_invoice_order_item_visible( $order, $item ) {
 }
 add_filter( 'wcdn_order_item_product', 'print_invoice_order_item_visible', 10, 2 );
 ```
+
+***
+### **This will change SKU Text size.**
+/**
+ * Add this code in style.css file
+ */
+.extras {
+font-size: 25px;
+}
+```
