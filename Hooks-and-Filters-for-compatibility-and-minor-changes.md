@@ -188,3 +188,35 @@ function print_invoice_order_item_visible( $order, $item ) {
 add_filter( 'wcdn_order_item_product', 'print_invoice_order_item_visible', 10, 2 );
 ```
 
+***
+### **To change the options name in the bulk dropdown action on orders page**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to change the Print invoice option name in the bulk dropdown action.
+ */
+function change_text_of_print_invoice_in_bulk_option(){
+	return "Print eBAY";
+}
+add_filter('wcdn_change_text_of_print_invoice_in_bulk_option','change_text_of_print_invoice_in_bulk_option');
+
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to change the Print Delivery Note option name in the bulk dropdown action.
+ */
+function change_text_of_print_delivery_note_in_bulk_option(){
+	return "Print eBAY";
+}
+add_filter('wcdn_change_text_of_print_delivery_note_in_bulk_option','change_text_of_print_delivery_note_in_bulk_option');
+
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to change the Print Receipt option name in the bulk dropdown action.
+ */
+function change_text_of_print_receipt_in_bulk_option(){
+	return "Print eBAY";
+}
+add_filter('wcdn_change_text_of_print_receipt_in_bulk_option','change_text_of_print_receipt_in_bulk_option');
+
+```
