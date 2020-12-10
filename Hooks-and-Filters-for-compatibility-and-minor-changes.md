@@ -220,3 +220,32 @@ function change_text_of_print_receipt_in_bulk_option(){
 add_filter('wcdn_change_text_of_print_receipt_in_bulk_option','change_text_of_print_receipt_in_bulk_option');
 
 ```
+***
+### **This will add the Admin notes in the invoices.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to add the admin notes in invoice.
+ */
+function wcdn_add_admin_notes( $fields, $order ) {
+    $new_fields = array();
+	$admin_order_notes = wc_get_order_notes( array(
+		'order_id' => $order->get_id(),
+	) );
+	foreach( $admin_order_notes as $admin_order_note ) {
+		if ( 'admin' === $admin_order_note->added_by ) {
+			$admin_notes[] = $admin_order_note->content;
+		}
+	}
+	if ( $admin_notes ) {
+        $new_fields['admin_note'] = array( 
+            'label' => 'Admin Note',
+            'value' => implode(' <br> ' , $admin_notes )
+        );
+	}
+    return array_merge( $fields, $new_fields );
+}
+add_filter( 'wcdn_order_info_fields', 'wcdn_add_admin_notes', 10, 2 );
+```
+
