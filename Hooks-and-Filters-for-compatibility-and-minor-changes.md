@@ -248,4 +248,26 @@ function wcdn_add_admin_notes( $fields, $order ) {
 }
 add_filter( 'wcdn_order_info_fields', 'wcdn_add_admin_notes', 10, 2 );
 ```
+***
+### **This snippet is for modifying the billing/shipping address.**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to show payment method below billing/shipping address.
+ */
+function wcdn_billing_address( $billing_address, $order ) {
+	$extra_payment_method_field     = $order->get_payment_method();
+	$billing_address                = $billing_address . '<br>' . $extra_payment_method_field;
+	return $billing_address;
+}
+add_filter( 'wcdn_address_billing', 'wcdn_billing_address', PHP_INT_MAX, 2 );
+function wcdn_shipping_address( $shipping_address, $order ) {
+	$extra_payment_method_field     = $order->get_payment_method();
+	$shipping_address               = $shipping_address . '<br>' . $extra_payment_method_field;
+	return $shipping_address;
+}
+add_filter( 'wcdn_address_shipping', 'wcdn_shipping_address', PHP_INT_MAX, 2 );
+
+```
 
