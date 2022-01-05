@@ -271,3 +271,19 @@ add_filter( 'wcdn_address_shipping', 'wcdn_shipping_address', PHP_INT_MAX, 2 );
 
 ```
 
+***
+### **This snippet is for removing the product meta data in the invocies**
+
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * An example to remove the text meta data field in the invoice.
+ */
+function example_remove_meta_field( $fields ) {
+    unset( $fields['Text'] );
+    return $fields;
+}
+add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
+
+```
+
