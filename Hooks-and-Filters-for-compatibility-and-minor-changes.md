@@ -287,3 +287,29 @@ add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
 
 ```
 
+### **This snippet is for having different content based on the type of print**
+```
+function wcdn_before_template() {
+
+	$template_type = wcdn_get_template_type();
+
+	switch ( $template_type ) {
+		case 'invoice':
+			// code for the custom invoice will go here.
+			// exit();
+			break;
+		case 'delivery-note':
+			// code for the custom delivery note will go here.
+			// exit();
+			break;
+		case 'receipt':
+			// code for the custom receipt will go here.
+			// exit();
+			break;
+		default:
+			# code...
+			break;
+	}
+} 
+add_action( 'wcdn_before_template', 'wcdn_before_template' );
+```
