@@ -1,10 +1,26 @@
 # Hooks and Filters
 
+### **This will create an "invoice" on the checkout page "print" button.**
+
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ */
+ function change_print_invoice( $order ) {
+	$type = 'invoice';
+	return $type;
+ }
+ add_filter( 'wcdn_theme_print_button_template_type_arbitrary', 'change_print_invoice', 10 );
+
+```
+
+***
+
 ### **This will quickly change the font of the invoice and delivery note.**
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  */
 function example_serif_font_and_large_address() {
     ?>
@@ -30,7 +46,7 @@ add_action( 'wcdn_head', 'example_serif_font_and_large_address', 20 );
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  */
 function example_price_free_delivery_note() {
     ?>
@@ -65,7 +81,7 @@ add_action( 'wcdn_head', 'example_price_free_delivery_note', 20 );
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  */
 function example_address_free_receipt() {
     ?>
@@ -96,7 +112,7 @@ add_action( 'wcdn_head', 'example_address_free_receipt', 20 );
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example that removes the 'Payment Method' field.
  */
 function example_removed_payment_method( $fields ) {
@@ -139,11 +155,11 @@ add_filter( 'wcdn_order_info_fields', 'example_custom_order_fields', 10, 2 );
 
 ***
 
-### **This will add the product image in to the invoice and delivery note.**
+### **This will add the product image into the invoice and delivery note.**
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example that adds a 40px large product image.
  */
 function example_product_image( $product ) {	
@@ -155,11 +171,11 @@ add_action( 'wcdn_order_item_before', 'example_product_image' );
 ```
 
 ***
-### **This will add the variation image in to the invoice and delivery note.**
+### **This will add the variation image to the invoice and delivery note.**
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example that adds a 90*70 px large product image.
  */
 function example_product_image( $product ) {
@@ -176,7 +192,7 @@ add_action( 'wcdn_order_item_before', 'example_product_image' );
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example to hide the child products in Composite Products.
  */
 function print_invoice_order_item_visible( $order, $item ) {
@@ -189,11 +205,11 @@ add_filter( 'wcdn_order_item_product', 'print_invoice_order_item_visible', 10, 2
 ```
 
 ***
-### **To change the options name in the bulk dropdown action on orders page**
+### **To change the options name in the bulk dropdown action on the orders page**
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example to change the Print invoice option name in the bulk dropdown action.
  */
 function change_text_of_print_invoice_in_bulk_option(){
@@ -202,7 +218,7 @@ function change_text_of_print_invoice_in_bulk_option(){
 add_filter('wcdn_change_text_of_print_invoice_in_bulk_option','change_text_of_print_invoice_in_bulk_option');
 
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example to change the Print Delivery Note option name in the bulk dropdown action.
  */
 function change_text_of_print_delivery_note_in_bulk_option(){
@@ -211,7 +227,7 @@ function change_text_of_print_delivery_note_in_bulk_option(){
 add_filter('wcdn_change_text_of_print_delivery_note_in_bulk_option','change_text_of_print_delivery_note_in_bulk_option');
 
 /**
- * Add this code snippet in functions.php file of your currently active theme.
+ * Add this code snippet in the functions.php file of your currently active theme.
  * An example to change the Print Receipt option name in the bulk dropdown action.
  */
 function change_text_of_print_receipt_in_bulk_option(){
@@ -225,8 +241,8 @@ add_filter('wcdn_change_text_of_print_receipt_in_bulk_option','change_text_of_pr
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
- * An example to add the admin notes in invoice.
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * An example to add the admin notes in the invoice.
  */
 function wcdn_add_admin_notes( $fields, $order ) {
     $new_fields = array();
@@ -253,8 +269,8 @@ add_filter( 'wcdn_order_info_fields', 'wcdn_add_admin_notes', 10, 2 );
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
- * An example to show payment method below billing/shipping address.
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * An example to show the payment method below the billing/shipping address.
  */
 function wcdn_billing_address( $billing_address, $order ) {
 	$extra_payment_method_field     = $order->get_payment_method();
@@ -272,12 +288,12 @@ add_filter( 'wcdn_address_shipping', 'wcdn_shipping_address', PHP_INT_MAX, 2 );
 ```
 
 ***
-### **This snippet is for removing the product meta data in the invocies**
+### **This snippet is for removing the product metadata in the invoices**
 
 ```
 /**
- * Add this code snippet in functions.php file of your currently active theme.
- * An example to remove the text meta data field in the invoice.
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * An example to remove the text metadata field in the invoice.
  */
 function example_remove_meta_field( $fields ) {
     unset( $fields['Text'] );
@@ -295,7 +311,7 @@ function wcdn_before_template() {
 
 	switch ( $template_type ) {
 		case 'invoice':
-			// code for the custom invoice will go here.
+			// code for the customs invoice will go here.
 			// exit();
 			break;
 		case 'delivery-note':
