@@ -329,3 +329,12 @@ function wcdn_before_template() {
 } 
 add_action( 'wcdn_before_template', 'wcdn_before_template' );
 ```
+
+### ** To override template of print invoice in theme**
+
+```
+Create following folder in the currently active theme
+woocommerce->print-order
+Keep all the files of print-order in this folder and make changes as required
+Screenshot - https://prnt.sc/RUzhfo2K0e4T
+```
