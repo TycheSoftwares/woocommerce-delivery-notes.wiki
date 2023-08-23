@@ -330,6 +330,76 @@ function wcdn_before_template() {
 add_action( 'wcdn_before_template', 'wcdn_before_template' );
 ```
 
+### **This snippet is for removing the product metadata in the invoices**
+
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * An example to remove the text metadata field in the invoice.
+ */
+function example_remove_meta_field( $fields ) {
+    unset( $fields['Text'] );
+    return $fields;
+}
+add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
+
+```
+
+### **This snippet is for having different content based on the type of print**
+```
+function wcdn_before_template() {
+
+	$template_type = wcdn_get_template_type();
+
+	switch ( $template_type ) {
+		case 'invoice':
+			// code for the customs invoice will go here.
+			// exit();
+			break;
+		case 'delivery-note':
+			// code for the custom delivery note will go here.
+			// exit();
+			break;
+		case 'receipt':
+			// code for the custom receipt will go here.
+			// exit();
+			break;
+		default:
+			# code...
+			break;
+	}
+} 
+add_action( 'wcdn_before_template', 'wcdn_before_template' );
+```
+
+### **This snippet is for removing the product metadata in the invoices**
+
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * An example to remove the text metadata field in the invoice.
+ */
+function example_remove_meta_field( $fields ) {
+    unset( $fields['Text'] );
+    return $fields;
+}
+add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
+
+```
+
+### **This snippet is for Removing the email entry from the receipt printout**
+```
+function removed_billing_email( $fields ){
+if ( 'receipt' === wcdn_get_template_type() ) {
+    unset( $fields['billing_email'] );
+    return $fields;
+  } else {
+    return $fields;
+  }
+}
+add_filter( 'wcdn_order_info_fields', 'removed_billing_email' );
+```
+
 ### ** To override template of print invoice in theme**
 
 ```
