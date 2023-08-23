@@ -389,6 +389,10 @@ add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
 
 ### **This snippet is for Removing the email entry from the receipt printout**
 ```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * Removing the email entry from the receipt printout.
+ */
 function removed_billing_email( $fields ){
 if ( 'receipt' === wcdn_get_template_type() ) {
     unset( $fields['billing_email'] );
