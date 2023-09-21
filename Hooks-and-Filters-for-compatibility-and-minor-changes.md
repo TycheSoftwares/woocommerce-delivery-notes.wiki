@@ -403,6 +403,20 @@ if ( 'receipt' === wcdn_get_template_type() ) {
 }
 add_filter( 'wcdn_order_info_fields', 'removed_billing_email' );
 ```
+### **This snippet is for Removing the title of invoice in the invoice template**
+```
+/**
+* Add this code snippet in functions. php file of your currently active theme.
+* Hide invoice title in invoice print.
+*/
+function hide_print_invoice_title( $title ) {
+	if ( strtolower( $title ) === 'invoice' ) {
+		return '';
+	}
+	return $title;
+}
+add_filter( 'wcdn_document_title', 'hide_print_invoice_title' );
+```
 
 ### ** To override template of print invoice in theme**
 
