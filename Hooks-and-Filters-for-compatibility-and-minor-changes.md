@@ -417,6 +417,23 @@ function hide_print_invoice_title( $title ) {
 }
 add_filter( 'wcdn_document_title', 'hide_print_invoice_title' );
 ```
+### **When shipping method local pickup is selected, show custom text on print invoice instead shipping address.**
+```
+/**
+* Add this code snippet in functions. php file of your currently active theme.
+* When shipping method local pickup is selected, show custom text on print invoice instead shipping address.
+*/
+function custom_modify_shipping_address( $formatted_shipping_address, $order ) {
+    $chosen_shipping_methods = $order->get_shipping_methods();
+    foreach ( $chosen_shipping_methods as $chosen_shipping_method ) {
+        if ( strpos( $chosen_shipping_method, 'local_pickup' ) !== false ) {
+            return 'Add your custom note'; // add your custome note here.
+        }
+    }
+    return $formatted_shipping_address;
+}
+add_filter( 'wcdn_address_shipping', 'custom_modify_shipping_address', 10, 2 );
+```
 
 ### ** To override template of print invoice in theme**
 
