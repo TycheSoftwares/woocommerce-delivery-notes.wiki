@@ -434,6 +434,53 @@ function custom_modify_shipping_address( $formatted_shipping_address, $order ) {
 }
 add_filter( 'wcdn_address_shipping', 'custom_modify_shipping_address', 10, 2 );
 ```
+### **This will remove the shop name in the invoice.**
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * This will remove the shop name in the invoice.
+ */
+function remove_company_name_filter( $name ) {
+    return '';
+}
+add_filter('wcdn_company_name', 'remove_company_name_filter', 10, 1);
+```
+### **This will show the Order ID at the shop area..**
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * This will show the Order ID at the shop area.
+ */
+function show_order_id( $order ) {
+    $order_id = $order->get_id();
+    echo '<h1> Order ID: ' . $order_id . '</h1>';
+}
+add_action( 'wcdn_after_branding', 'show_order_id', 10, 1 );
+
+```
+### **This adds a 'Billing First and Last name ' field to the end of the order info list.**
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * This adds a 'Billing First and Last name ' field to the end of the order info list. 
+ */
+function add_billing_first_last_name( $fields, $order ) {
+    $new_fields = array();
+    $billing_first_name = $order->get_billing_first_name();
+    $billing_last_name  = $order->get_billing_last_name();
+
+    $new_fields ['billing_name'] = array(
+        'label' => 'Billing Name',
+        'value' => $billing_first_name . ' ' . $billing_last_name,
+    );
+    return array_merge( $fields, $new_fields );
+}
+add_filter( 'wcdn_order_info_fields', 'add_billing_first_last_name', 10, 2 );
+```
+### **W.**
+```
+
+```
 
 ### ** To override template of print invoice in theme**
 
