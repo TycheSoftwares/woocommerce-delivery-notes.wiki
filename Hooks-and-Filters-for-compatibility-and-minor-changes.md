@@ -452,11 +452,11 @@ function add_billing_first_last_name( $fields, $order ) {
 add_filter( 'wcdn_order_info_fields', 'add_billing_first_last_name', 10, 2 );
 ```
 
-### **Modified your Customer Note title.**
+### **Modified Customer Note title in print invoice.**
 ```
 /**
  * Add this code snippet in the functions.php file of your currently active theme.
- * Modified your Customer Note title.
+ * Modified your Customer Note title in print invoice.
  */
 function modify_customer_note_title( $translated_text, $text, $domain ) {
 	if ( 'woocommerce-delivery-notes' === $domain ) {
