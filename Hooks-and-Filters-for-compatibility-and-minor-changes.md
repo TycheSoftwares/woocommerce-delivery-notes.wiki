@@ -330,21 +330,6 @@ function wcdn_before_template() {
 add_action( 'wcdn_before_template', 'wcdn_before_template' );
 ```
 
-### **This snippet is for removing the product metadata in the invoices**
-
-```
-/**
- * Add this code snippet in the functions.php file of your currently active theme.
- * An example to remove the text metadata field in the invoice.
- */
-function example_remove_meta_field( $fields ) {
-    unset( $fields['Text'] );
-    return $fields;
-}
-add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
-
-```
-
 ### **This snippet is for having different content based on the type of print**
 ```
 function wcdn_before_template() {
@@ -372,21 +357,6 @@ function wcdn_before_template() {
 add_action( 'wcdn_before_template', 'wcdn_before_template' );
 ```
 
-### **This snippet is for removing the product metadata in the invoices**
-
-```
-/**
- * Add this code snippet in the functions.php file of your currently active theme.
- * An example to remove the text metadata field in the invoice.
- */
-function example_remove_meta_field( $fields ) {
-    unset( $fields['Text'] );
-    return $fields;
-}
-add_filter( 'wcdn_product_meta_data', 'example_remove_meta_field' );
-
-```
-
 ### **This snippet is for Removing the email entry from the receipt printout**
 ```
 /**
@@ -403,6 +373,7 @@ if ( 'receipt' === wcdn_get_template_type() ) {
 }
 add_filter( 'wcdn_order_info_fields', 'removed_billing_email' );
 ```
+
 ### **This snippet is for Removing the title of invoice in the invoice template**
 ```
 /**
@@ -417,6 +388,7 @@ function hide_print_invoice_title( $title ) {
 }
 add_filter( 'wcdn_document_title', 'hide_print_invoice_title' );
 ```
+
 ### **When shipping method local pickup is selected, show custom text on print invoice instead shipping address.**
 ```
 /**
@@ -434,6 +406,7 @@ function custom_modify_shipping_address( $formatted_shipping_address, $order ) {
 }
 add_filter( 'wcdn_address_shipping', 'custom_modify_shipping_address', 10, 2 );
 ```
+
 ### **This will remove the shop name in the invoice.**
 ```
 /**
@@ -445,6 +418,7 @@ function remove_company_name_filter( $name ) {
 }
 add_filter('wcdn_company_name', 'remove_company_name_filter', 10, 1);
 ```
+
 ### **This will show the Order ID at the shop area..**
 ```
 /**
@@ -456,8 +430,8 @@ function show_order_id( $order ) {
     echo '<h1> Order ID: ' . $order_id . '</h1>';
 }
 add_action( 'wcdn_after_branding', 'show_order_id', 10, 1 );
-
 ```
+
 ### **This adds a 'Billing First and Last name ' field to the end of the order info list.**
 ```
 /**
@@ -477,6 +451,46 @@ function add_billing_first_last_name( $fields, $order ) {
 }
 add_filter( 'wcdn_order_info_fields', 'add_billing_first_last_name', 10, 2 );
 ```
+
+### **Modified your Customer Note title.**
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * Modified your Customer Note title.
+ */
+function modify_customer_note_title( $translated_text, $text, $domain ) {
+	if ( 'woocommerce-delivery-notes' === $domain ) {
+		if ( 'Customer Note' === $text ) {
+			// Replace with your desired title.
+			$translated_text = 'New Customer Note Title';
+		}
+	}
+	return $translated_text;
+}
+add_filter( 'gettext', 'modify_customer_note_title', 20, 3 );
+```
+
+### **Removing the shipping Via method in shipping price.**
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * Removing the shipping Via method in shipping price.
+ * This is WC filter, so it will hide the method in order table.
+ */
+function custom_shipping_to_display_shipped_via( $shipping, $order ) {
+	// Modify the $shipping string to remove 'via' and the shipping method.
+	$shipping_method = $order->get_shipping_method();
+	$via_position = strpos( $shipping, 'via ' . $shipping_method );
+	if ( $via_position !== false ) {
+		$shipping_without_via    = substr( $shipping, 0, $via_position );
+		$shipping_without_method = rtrim( $shipping_without_via, ' ' );
+		$shipping                = $shipping_without_method;
+	}
+	return $shipping;
+}
+add_filter( 'woocommerce_order_shipping_to_display_shipped_via', 'custom_shipping_to_display_shipped_via', 10, 2 );
+```
+
 ### **W.**
 ```
 
