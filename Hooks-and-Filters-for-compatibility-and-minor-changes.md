@@ -491,10 +491,33 @@ function custom_shipping_to_display_shipped_via( $shipping, $order ) {
 add_filter( 'woocommerce_order_shipping_to_display_shipped_via', 'custom_shipping_to_display_shipped_via', 10, 2 );
 ```
 
+### **This will change your "Print:Open print view in browser" Text In email URl.**
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * This will change your Text In email URl.
+ */
+function change_print_url_text_email_function( $text, $domain ) {
+	if ( 'Open print view in browser' === $text && 'woocommerce-delivery-notes' === $domain ) {
+		return 'Open print Invoice/receipt view in browser'; // Modified this Text with your Text. It will changing Open print view in browser.
+	} if ( 'Print:' === $text && 'woocommerce-delivery-notes' === $domain ) {
+		return 'Print Invoice/receipt:';  // Modified this with your Text. it will change the Print:.
+	}
+	return $text;
+}
+add_filter( 'wcdn_print_url_text_email_filter', 'change_print_url_text_email_function', 10, 2 );
+```
+
 ### **W.**
 ```
 
 ```
+
+### **W.**
+```
+
+```
+
 
 ### ** To override template of print invoice in theme**
 
