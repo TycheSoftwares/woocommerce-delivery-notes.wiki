@@ -495,17 +495,27 @@ add_filter( 'woocommerce_order_shipping_to_display_shipped_via', 'custom_shippin
 ```
 /**
  * Add this code snippet in the functions.php file of your currently active theme.
- * This will change your Text In email URl.
+ * This will change your Print: Text In email URl.
  */
-function change_print_url_text_email_function( $text, $domain ) {
-	if ( 'Open print view in browser' === $text && 'woocommerce-delivery-notes' === $domain ) {
-		return 'Open print Invoice/receipt view in browser'; // Modified this Text with your Text. It will changing Open print view in browser.
-	} if ( 'Print:' === $text && 'woocommerce-delivery-notes' === $domain ) {
+function change_print_text_in_email_function( $text, $domain ) {
+	if ( 'Print:' === $text && 'woocommerce-delivery-notes' === $domain ) {
 		return 'Print Invoice/receipt:';  // Modified this with your Text. it will change the Print:.
 	}
 	return $text;
 }
-add_filter( 'wcdn_print_url_text_email_filter', 'change_print_url_text_email_function', 10, 2 );
+add_filter( 'wcdn_print_text_in_email', 'change_print_url_text_email_function', 10, 2 );
+
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * This will change Open print view in browser Text In email URl.
+ */
+function change_print_view_in_browser_text_in_email_function( $text, $domain ) {
+	if ( 'Open print view in browser' === $text && 'woocommerce-delivery-notes' === $domain ) {
+		return 'Open print Invoice/receipt view in browser'; // Modified this Text with your Text. It will changing Open print view in browser.
+	}
+	return $text;
+}
+add_filter( 'wcdn_print_view_in_browser_text_in_email', 'change_print_view_in_browser_text_in_email_function', 10, 2 );
 ```
 
 ### **W.**
