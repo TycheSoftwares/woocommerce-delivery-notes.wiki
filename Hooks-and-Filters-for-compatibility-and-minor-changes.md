@@ -518,9 +518,49 @@ function change_print_view_in_browser_text_in_email_function( $text, $domain ) {
 add_filter( 'wcdn_print_view_in_browser_text_in_email', 'change_print_view_in_browser_text_in_email_function', 10, 2 );
 ```
 
-### **W.**
+### **Add Extra Image or logo to recipt invoice**
 ```
+add_action('wcdn_after_branding','add_extra_image', 10, 2);
+function add_extra_image(){
+	if (wcdn_get_template_type() === 'receipt') {
+	?>
+ <style>
+		/* when screen is less than 600px wide show mobile version and hide desktop */
+		@media ( max-width: 600px ) {    
+	.extra-image-mobile .extra-image {
+			display: block;
+		}
+	.extra-image-mobile {
+			position:absolute;
+			opacity:0.10;
+			top: 17%;
+			left: 40%;
+		}	 
 
+	.extra-image .extra-image-desktop {
+			display: none;
+		}	
+	}
+	/*when screen is more than 800px wide show desktop version and hide mobile */
+	@media ( min-width: 800px ){
+	.extra-image-desktop {
+		position:absolute;
+		opacity:0.10;
+		left: 40%;
+		top: 35%;
+	}
+	.extra-image .extra-image-mobile  {
+			display: none;
+		}
+	}	
+		</style>
+		<div class="extra-image">
+		<img src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885__480.jpg" class="extra-image-mobile" width="190" height="90" alt="Beautiful sunlight view with tree">
+		<img src="https://cdn.pixabay.com/photo/2015/04/23/22/00/tree-736885__480.jpg" class="extra-image-desktop" width="250" height="100" alt="Beautiful sunlight view with tree">
+	</div>
+<?php
+     } 
+}
 ```
 
 ### **W.**
