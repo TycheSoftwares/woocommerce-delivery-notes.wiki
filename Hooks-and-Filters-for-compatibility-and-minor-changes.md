@@ -568,6 +568,11 @@ function add_extra_image(){
 
 ```
 
+### **W.**
+```
+
+```
+
 
 ### ** To override template of print invoice in theme**
 
