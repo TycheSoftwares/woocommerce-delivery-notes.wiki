@@ -563,9 +563,37 @@ function add_extra_image(){
 }
 ```
 
-### **W.**
+### **​This code will hide your prices in the Delivery Note Template.**
 ```
-
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * ​This code will hide your prices in the Delivery Note Template.
+ */
+function example_price_free_delivery_note() {
+    ?>
+        <style>
+            .delivery-note .head-item-price,
+            .delivery-note .head-price, 
+            .delivery-note .product-item-price,
+            .delivery-note .product-price,
+            .delivery-note .order-items tfoot {
+                display: none;
+            }
+            .delivery-note .head-name,
+            .delivery-note .product-name {
+                width: 500%;
+            }
+            .delivery-note .head-quantity,
+            .delivery-note .product-quantity {
+                width: 500%;
+            }
+            .delivery-note .order-items tbody tr:last-child {
+                border-bottom: 0.24em solid black;
+            }
+        </style>
+    <?php
+}
+add_action( 'wcdn_head', 'example_price_free_delivery_note', 20 );
 ```
 
 ### **W.**
