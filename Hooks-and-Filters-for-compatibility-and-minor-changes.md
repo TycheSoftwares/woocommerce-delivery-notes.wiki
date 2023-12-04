@@ -596,10 +596,44 @@ function example_price_free_delivery_note() {
 add_action( 'wcdn_head', 'example_price_free_delivery_note', 20 );
 ```
 
+### **This will hide the billing address for non local-pickup orders.**
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * This will hide the billing address for non local-pickup orders.
+ */
+function custom_wcdn_address_billing( $formatted_billing_address, $order ) {
+    $chosen_methods        = $order->get_shipping_methods();
+    $local_pickup_selected = false;
+    foreach ( $chosen_methods as $method ) {
+        if ( strpos( $method, 'local_pickup' ) !== false ) {
+            $local_pickup_selected = true;
+            break;
+        }
+    }
+    if ( ! $local_pickup_selected ) {
+        $formatted_billing_address = 'N/A';
+    }
+    return $formatted_billing_address;
+}
+add_filter( 'wcdn_address_billing', 'custom_wcdn_address_billing', 10, 2 );
+```
+
 ### **W.**
 ```
 
 ```
+
+### **W.**
+```
+
+```
+
+### **W.**
+```
+
+```
+
 
 
 ### ** To override template of print invoice in theme**
