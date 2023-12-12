@@ -623,7 +623,8 @@ add_filter( 'wcdn_address_billing', 'custom_wcdn_address_billing', 10, 2 );
 ```
 /**
  * Add this code snippet in the functions.php file of your currently active theme.
- * This will add the only localpickup shipping method in the delivery note when the hide price snippet is applied..
+ * This will add the only localpickup shipping method in the delivery note when the hide price snippet is applied.
+ * Use When hiding your prices in the Delivery Note Template snippet is applied.
  */
 add_action( 'wcdn_after_items', 'custom_wcdn_after_items_action', 10, 1 );
 function custom_wcdn_after_items_action( $order ) {
