@@ -619,9 +619,34 @@ function custom_wcdn_address_billing( $formatted_billing_address, $order ) {
 add_filter( 'wcdn_address_billing', 'custom_wcdn_address_billing', 10, 2 );
 ```
 
-### **W.**
+### **This will add the shipping method in the delivery note when the hide price snippet is applied.**
 ```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * This will add the only localpickup shipping method in the delivery note when the hide price snippet is applied..
+ */
+add_action( 'wcdn_after_items', 'custom_wcdn_after_items_action', 10, 1 );
+function custom_wcdn_after_items_action( $order ) {
+	if ( wcdn_get_template_type() === 'delivery-note' ) {
+		$shipping_methods = $order->get_shipping_methods();
+		if ( ! empty( $shipping_methods ) ) {
+			foreach ( $shipping_methods as $shipping_method ) {
+				if ( isset( $shipping_method['method_id'] ) && 'local_pickup' === $shipping_method['method_id'] ) {
+					$shipping_method_title = $shipping_method['name'];
 
+					echo '<table>';
+					echo '<tr>';
+					echo '<td><strong>Shipping Method:</strong></td>';
+					echo '<td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>';
+					echo '<td>' . esc_html( $shipping_method_title ) . '</td>';
+					echo '</tr>';
+					echo '</table';
+					break;
+				}
+			}
+		}
+	}
+}
 ```
 
 ### **W.**
