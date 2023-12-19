@@ -650,16 +650,66 @@ function custom_wcdn_after_items_action( $order ) {
 }
 ```
 
+### **Add special notes in product meta data when Food Store - Online Food Delivery & Pickup plugin is activated.**
+```
+function add_special_note_meta_field( $fields ) {
+    // Check if the specific meta field exists
+    if ( isset( $fields['_special_note'] ) ) {
+        echo '<ul>';
+        echo '<li><strong>Special Note:</strong> ' . esc_html( $fields['_special_note'] ) . '</li>';
+        echo '</ul>';
+    }
+    return $fields;
+}
+add_filter( 'wcdn_product_meta_data', 'add_special_note_meta_field' );
+
+```
+
+### **Add service type,date & time in the Order info section when Food Store - Online Food Delivery & Pickup plugin is activated.**
+```
+/**
+ * Add this code snippet in functions.php file of your currently active theme.
+ * Adding service type,date & time in the Order info section. 
+ * Use this snippet only when Food Store - Online Food Delivery & Pickup plugin is activated.
+ */
+function set_custom_order_fields( $fields, $order ) {
+    $new_fields = array();
+    
+    if( get_post_meta( $order->id, '_wfs_service_type', true ) ) {
+        $new_fields['_wfs_service_type'] = array( 
+            'label' => 'Service Type:',
+            'value' => get_post_meta( $order->id, '_wfs_service_type', true )
+        );
+    }
+    if( get_post_meta( $order->id, '_wfs_service_date', true ) ) {
+        $new_fields['_wfs_service_date'] = array( 
+            'label' => 'Date:',
+            'value' => get_post_meta( $order->id, '_wfs_service_date', true )
+        );
+    }
+    if( get_post_meta( $order->id, '_wfs_service_time', true ) ) {
+        $new_fields['_wfs_service_time'] = array( 
+            'label' => 'Time:',
+            'value' => get_post_meta( $order->id, '_wfs_service_time', true )
+        );
+    }
+    
+    return array_merge( $fields, $new_fields );
+}
+add_filter( 'wcdn_order_info_fields', 'set_custom_order_fields', 10, 2 );
+```
 ### **W.**
 ```
 
 ```
-
 ### **W.**
 ```
 
 ```
+### **W.**
+```
 
+```
 
 
 ### ** To override template of print invoice in theme**
