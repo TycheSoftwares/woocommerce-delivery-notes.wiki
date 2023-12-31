@@ -379,6 +379,7 @@ add_filter( 'wcdn_order_info_fields', 'removed_billing_email' );
 /**
 * Add this code snippet in functions. php file of your currently active theme.
 * Hide invoice title in invoice print.
+* For delivery note templete change 'invoice' to 'delivery note'
 */
 function hide_print_invoice_title( $title ) {
 	if ( strtolower( $title ) === 'invoice' ) {
