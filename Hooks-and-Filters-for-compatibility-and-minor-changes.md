@@ -712,13 +712,106 @@ function set_custom_order_fields( $fields, $order ) {
 }
 add_filter( 'wcdn_order_info_fields', 'set_custom_order_fields', 10, 2 );
 ```
-### **W.**
+### **​This code will hide your prices in all templates.**
 ```
-
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * ​This code will hide your prices in the invoice.
+ */
+function hide_price_in_all_template() {
+    ?>
+        <style>
+            .order-items .product-price,
+            .order-items .total-item-price,
+            .order-items .total-quantity,
+            .order-items .total-price,
+            .order-items .total-name,
+            .order-items .head-price,
+            .order-items .head-item-price,
+            .order-items .product-item-price,
+            .order-items .total-item-price,
+            .order-items-note .order-items tfoot {
+            display:none;
+            }
+            .order-items .head-name,
+            .order-items .product-name {
+                width: 100%;
+            }
+            .order-items .head-quantity,
+            .order-items .product-quantity {
+                width: 100%;
+            }
+            .order-items .order-items tbody tr:last-child {
+                border-bottom: 0.24em solid black;
+            }
+        </style>
+    <?php
+}
+add_action( 'wcdn_head', 'hide_price_in_all_template', 20 );
 ```
-### **W.**
+### **Print in thermal printer 80mm size.**
 ```
-
+/**
+ * Print in 80mm size.
+ */
+function print_paper_resize() {
+    ?>
+<style>
+    /* CSS Media Queries for Print
+    ------------------------------------------*/
+    @media print {
+        body {
+            font-size: 8.5pt;
+            max-width: 80mm;
+            margin: auto!important;
+            font-weight: 550;
+        }
+        .shipping-address{
+            width:80%!important;
+        }
+        .billing-address{
+            width:70%!important;
+            margin-bottom:1em!important;
+        }
+        h2,h3{
+            margin-bottom:0!important;
+        }
+        th{
+            padding-bottom:0!important;
+            padding-left:0.5em!important;
+        }
+        td{
+            padding:0.35em 0.35em 0!important;
+        }
+        .order-addresses{
+            margin-bottom:1em!important;
+        }
+        .order-info li strong {
+            font-weight:600!important;
+            display:inline!important;
+            padding-right:1.4em!important;
+        }
+        .order-info{
+            margin-bottom:0!important;
+        }
+        .order-branding{
+            margin-bottom:0!important;
+        }
+        .product-quantity, .total-quantity{
+            padding-left:1.8em!important;
+        }
+        .includes_tax {
+            white-space:nowrap!important;
+        }
+        .content {
+        /* Remove padding to not generate empty follow up pages */
+            padding-bottom: 0;
+        }
+    }
+</style>
+    <?php
+}
+add_action( 'wcdn_head', 'print_paper_resize', 10, 1 );
 ```
 ### **W.**
 ```
