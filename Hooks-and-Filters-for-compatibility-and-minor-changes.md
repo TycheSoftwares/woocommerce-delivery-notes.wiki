@@ -813,11 +813,28 @@ function print_paper_resize() {
 }
 add_action( 'wcdn_head', 'print_paper_resize', 10, 1 );
 ```
+### **Hide Product name and when SKU is set.**
+```
+function custom_wcdn_order_item_name_filter( $product_name, $item ) {
+    // Check if SKU is set for the product
+    $product_id = $item['product_id'];
+    $product    = wc_get_product( $product_id );
+    $sku        = $product->get_sku();
+    if ( ! empty( $sku ) ) {
+        return '';
+    }
+    return $product_name;
+}
+add_filter( 'wcdn_order_item_name', 'custom_wcdn_order_item_name_filter', 10, 2 );
+```
 ### **W.**
 ```
 
 ```
+### **W.**
+```
 
+```
 
 ### ** To override template of print invoice in theme**
 
