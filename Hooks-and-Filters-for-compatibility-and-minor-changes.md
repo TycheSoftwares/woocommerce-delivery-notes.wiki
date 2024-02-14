@@ -827,9 +827,22 @@ function custom_wcdn_order_item_name_filter( $product_name, $item ) {
 }
 add_filter( 'wcdn_order_item_name', 'custom_wcdn_order_item_name_filter', 10, 2 );
 ```
-### **W.**
+### **add fields in to order info section this code is properly working.**
 ```
-
+function custom_order_info_fields( $fields, $order ) {
+    // Add your custom meta fields here
+    $custom_fields = array(
+        array(
+            'label' => 'ID:',
+            'value' => $order->get_meta('_billing_tckimlik_vergino', true),
+        ),
+    );
+       
+    // Merge the custom fields with the existing fields
+    $fields = array_merge( $fields, $custom_fields );
+    return $fields;
+}
+add_filter( 'wcdn_order_info_fields', 'custom_order_info_fields', 10, 2 );
 ```
 ### **W.**
 ```
