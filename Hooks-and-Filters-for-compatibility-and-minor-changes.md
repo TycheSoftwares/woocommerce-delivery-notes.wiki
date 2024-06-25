@@ -846,7 +846,20 @@ add_filter( 'wcdn_order_info_fields', 'custom_order_info_fields', 10, 2 );
 ```
 ### **W.**
 ```
-
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * Modified your Quantity title in print invoice. any text can be translated using this filter.
+ */
+function modify_customer_note_title( $translated_text, $text, $domain ) {
+	if ( 'woocommerce-delivery-notes' === $domain ) {
+		if ( 'Quantity' === $text ) {
+			// Replace with your desired title.
+			$translated_text = 'Q';
+		}
+	}
+	return $translated_text;
+}
+add_filter( 'gettext', 'modify_customer_note_title', 20, 3 );
 ```
 
 ### ** To override template of print invoice in theme**
