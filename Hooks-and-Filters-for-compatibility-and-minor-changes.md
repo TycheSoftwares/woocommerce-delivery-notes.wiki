@@ -844,7 +844,7 @@ function custom_order_info_fields( $fields, $order ) {
 }
 add_filter( 'wcdn_order_info_fields', 'custom_order_info_fields', 10, 2 );
 ```
-### **W.**
+### **Modified your Quantity title in print invoice.**
 ```
 /**
  * Add this code snippet in the functions.php file of your currently active theme.
@@ -861,6 +861,22 @@ function modify_customer_note_title( $translated_text, $text, $domain ) {
 }
 add_filter( 'gettext', 'modify_customer_note_title', 20, 3 );
 ```
+### **Show print button on based on order status(only work on My-account page).**
+```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * Show print button on based on order status(only work on My-account page).
+ */
+function custom_show_print_button_for_on_hold( $order_status ) {
+	 return ( 'completed' === $order_status ); // Only return true if the order status is 'completed'.
+	// return in_array( $order_status, array( 'on-hold', 'completed' ), true ); // Replace order status.
+}
+add_filter( 'wcdn_show_print_button_for_order_status', 'custom_show_print_button_for_on_hold', 10, 1 );
+```
+
+
+
+
 
 ### ** To override template of print invoice in theme**
 
