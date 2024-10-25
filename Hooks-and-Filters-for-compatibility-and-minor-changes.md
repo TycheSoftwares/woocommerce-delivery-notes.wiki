@@ -861,8 +861,21 @@ function modify_customer_note_title( $translated_text, $text, $domain ) {
 }
 add_filter( 'gettext', 'modify_customer_note_title', 20, 3 );
 ```
-### **Show print button on based on order status(only work on My-account page).**
+### ** Conflict issue with Multi Order for WooCommerce Pro**
 ```
+/**
+ * Add this code snippet in the functions.php file of your currently active theme.
+ * A blank invoice is printing on suborders in the WooCommerce edit order page, this is conflict issue with  Multi Order for WooCommerce Proa 
+ */
+function show_or_hide_frontend_suborders_list_view123( $query ) {
+    if ( isset( $_GET['action'] ) && 'print_order' == $_GET['action'] ) {
+        $query['meta_query'] = array();
+    }
+    return $query;
+}
+add_filter( 'woocommerce_order_data_store_cpt_get_orders_query', 'show_or_hide_frontend_suborders_list_view123', 10, 1 );
+```
+
 /**
  * Add this code snippet in the functions.php file of your currently active theme.
  * Show print button on based on order status(only work on My-account page).
@@ -873,8 +886,6 @@ function custom_show_print_button_for_on_hold( $order_status ) {
 }
 add_filter( 'wcdn_show_print_button_for_order_status', 'custom_show_print_button_for_on_hold', 10, 1 );
 ```
-
-
 
 
 
